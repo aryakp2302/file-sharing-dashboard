@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - File Sharing</title>
+    <link rel="stylesheet" href="/static/styles/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg><span>AKP</span></div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-view="files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg><span>All Files</span></a>
+                <a href="#" class="nav-item" data-view="important"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><span>Important</span></a>
+                <a href="#" class="nav-item" data-view="recent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>Recent</span></a>
+                <a href="#" class="nav-item" data-view="trash">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
+                    </svg>
+                    <span>Trash</span>
+                </a>
+
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-details">
+                        <div class="user-name" id="userName">User</div>
+                        <div class="user-role" id="userRole">member</div>
+                    </div>
+                </div>
+                <button class="btn-icon" id="changeTeamBtn" title="Change Team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></button>
+                <button class="btn-icon" id="logoutBtn" title="Logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg></button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <div class="breadcrumb">
+                    <span class="team-name" id="teamName">Team</span>
+                    <span class="separator">/</span>
+                    <span class="current-folder" id="currentFolder">All Files</span>
+                </div>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+                        <input type="text" placeholder="Search files..." id="searchInput">
+                    </div>
+                    <button class="btn btn-secondary" id="backBtn">← Back</button>
+
+                    <button class="btn btn-primary" id="uploadBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>Upload</button>
+                    <button class="btn btn-secondary" id="newFolderBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><line x1="12" y1="11" x2="12" y2="17"></line><line x1="9" y1="14" x2="15" y2="14"></line></svg>New Folder</button>
+                
+                </div>
+            </header>
+
+            <div class="toolbar">
+                <div class="view-options">
+                    <button class="view-btn active" data-view="grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></button>
+                    <button class="view-btn" data-view="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></button>
+                </div>
+                <div class="sort-options">
+                    <label>Sort by:</label>
+                    <select id="sortSelect">
+                        <option value="name">Name</option>
+                        <option value="date">Date</option>
+                        <option value="size">Size</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- GRID VIEW -->
+            <div id="gridContainer" class="files-container grid"></div>
+
+            <!-- LIST VIEW -->
+            <div id="listContainer" class="files-container list" style="display:none"></div>
+
+
+            
+        <div id="dropZone" class="drop-zone hidden">
+            <div class="drop-zone-box">
+                📁 Drop files to upload
+            </div>
+        </div>
+
+        </main>
+    </div>
+
+    <input type="file" id="fileInput" multiple style="display: none;">
+    <!-- <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Modal</h3>
+                <button class="modal-close" id="modalClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div> -->
+
+    <div id="contextMenu" class="context-menu">
+        <button class="context-item" data-action="download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Download</button>
+        <button class="context-item" data-action="important"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>Important</button>
+        <button class="context-item" data-action="delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Delete</button>
+    </div>
+    <!-- <div id="moveModal" class="modal hidden">
+    <div class="modal-content move-box">
+        <div class="modal-header">
+        <h3>Move to…</h3>
+        <button onclick="closeMoveModal()">✕</button>
+        </div>
+
+        <div class="move-body" id="moveFolderList"></div>
+
+        <div class="move-footer">
+        <button class="btn btn-secondary" onclick="closeMoveModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="confirmMove()">Move Here</button>
+        </div>
+    </div>
+    </div> -->
+<div id="moveModal" class="modal hidden">
+  <div class="move-box">
+
+    <!-- Header -->
+    <div class="move-header">
+      <h3>Move to</h3>
+      <button class="icon-btn" onclick="closeMoveModal()">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <!-- Search -->
+    <div class="move-search">
+      <i data-lucide="search"></i>
+      <input id="moveSearch" type="text" placeholder="Search folders…" oninput="filterMoveFolders(this.value)">
+    </div>
+
+    <!-- Folder list -->
+    <div class="move-body" id="moveFolderList"></div>
+
+    <!-- Footer -->
+    <div class="move-footer">
+      <button class="btn ghost" onclick="closeMoveModal()">Cancel</button>
+      <button class="btn primary" onclick="confirmMove()">Move here</button>
+    </div>
+
+  </div>
+</div>
+
+    <div id="overflowMenu" class="overflow-menu hidden">
+         <!-- Header -->
+        <div class="menu-header">
+            <span class="menu-title">Actions</span>
+            <button class="menu-close" onclick="closeOverflowMenu()">✕</button>
+        </div>
+        <button data-action="rename">
+            <i data-lucide="edit-3"></i>
+            <span>Rename</span>
+        </button>
+
+        <button data-action="move">
+            <i data-lucide="folder-input"></i>
+            <span>Move</span>
+        </button>
+
+        <button data-action="star">
+            <i data-lucide="star"></i>
+            <span>Star</span>
+        </button>
+
+        <hr class="menu-separator">
+
+        <button data-action="delete" class="danger">
+            <i data-lucide="trash-2"></i>
+            <span>Delete</span>
+        </button>
+    </div>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script type="module" src="/static/scripts/dashboard.js"></script>
+</body>
+</html>
